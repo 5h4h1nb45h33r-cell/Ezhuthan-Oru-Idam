@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>റമദാൻ ദിനക്കുറിപ്പുകൾ - 30 ദിവസങ്ങൾ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', sans-serif;
+        }
+
+        body {
+            background-color: #f7f9f6;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .ramadan-container {
+            width: 92%;
+            max-width: 1000px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 100, 0, 0.08);
+            border-top: 6px solid #1b4d3e;
+        }
+
+        /* Top Header Area for Back Button */
+        .page-header-top {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .home-btn {
+            background: #1b4d3e;
+            color: #ffffff;
+            padding: 8px 16px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+            border: 1px solid #1b4d3e;
+        }
+
+        .home-btn:hover {
+            background: #d4af37;
+            color: #1b4d3e;
+            border-color: #d4af37;
+        }
+
+        .ramadan-theme-box {
+            background: linear-gradient(135deg, #f0f7f4, #e8f4f1);
+            border: 1px solid #d0e8e1;
+            padding: 22px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .ramadan-theme-box h2 {
+            font-size: 22px;
+            color: #1b4d3e;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .ramadan-theme-box p {
+            font-size: 15px;
+            color: #4a6b5d;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 22px;
+            color: #1b4d3e;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        /* 30 Days Grid */
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 15px;
+        }
+
+        .day-card {
+            background: #fafdfb;
+            border: 1px solid #e2ece9;
+            padding: 18px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .day-card:hover {
+            border-color: #1b4d3e;
+            box-shadow: 0 4px 12px rgba(27, 77, 62, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .day-number {
+            font-size: 14px;
+            font-weight: 700;
+            color: #d4af37;
+            background: #1b4d3e;
+            padding: 3px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .day-text {
+            font-size: 14.5px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .copy-btn {
+            background: #1b4d3e;
+            color: #ffffff;
+            padding: 6px 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: background 0.2s;
+            text-align: center;
+        }
+
+        .copy-btn:hover {
+            background: #d4af37;
+            color: #1b4d3e;
+        }
+
+        @media (max-width: 600px) {
+            .days-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ramadan-container">
+        
+        <!-- Top Right Home Button Area -->
+        <div class="page-header-top">
+            <a href="index.html" class="home-btn">← Back to Home</a>
+        </div>
+
+        <div class="ramadan-theme-box">
+            <h2>റമദാൻ രാപ്പകലുകൾ - അനുഗ്രഹത്തിന്റെ പ്രകാശപൂരിതമായ ദിനങ്ങൾ</h2>
+            <p>വിശുദ്ധ റമദാനിലെ 30 ദിവസങ്ങളിലേക്കും നോമ്പിന്റെ പുണ്യവും സന്ദേശവും പങ്കുവെക്കാൻ ഉപയോഗിക്കാവുന്ന മനോഹരമായ ചിന്തകളും കുറിപ്പുകളും.</p>
+        </div>
+
+        <div class="page-title">റമദാൻ 1 മുതൽ 30 വരെ ദിവസേനയുള്ള കുറിപ്പുകൾ</div>
+
+        <div class="days-grid" id="daysGrid">
+            <!-- 30 ദിവസത്തെ കാർഡുകൾ ജാവാസ്ക്രിപ്റ്റ് വഴി ലോഡ് ചെയ്യപ്പെടും -->
+        </div>
+
+    </div>
+
+    <script>
+        const ramadanData = [
+            "റമദാൻ 1: വിശുദ്ധിയുടെയും ആത്മശുദ്ധീകരണത്തിന്റെയും പുണ്യകാലത്തേക്ക് ഹൃദയപൂർവ്വം സ്വാഗതം. ഈ നോമ്പ് നാളുകൾ നമുക്ക് നന്മകൾ കൊണ്ട് ധന്യമാക്കാം.",
+            "റമദാൻ 2: വിശപ്പും ദാഹവും സഹിച്ചുകൊണ്ട് പാവങ്ങളുടെ വേദനയറിയാൻ അല്ലാഹു നമുക്ക് നൽകിയ വലിയൊരു അവസരമാണ് നോമ്പ്.",
+            "റമദാൻ 3: ഖുർആൻ അവതരിച്ച ഈ മാസത്തിൽ കൂടുതൽ സമയം ഖുർആൻ പാരായണത്തിനായി മാറ്റിവെക്കാം.",
+            "റമദാൻ 4: നാവിന്റെയും കണ്ണുകളുടെയും കാതുകളുടെയും വ്രതം കൂടിയാണ് യഥാർത്ഥ നോമ്പ്. അനാവശ്യങ്ങളിൽ നിന്ന് വിട്ടുനിൽക്കാം.",
+            "റമദാൻ 5: അഞ്ച് നേരത്തെ നിസ്കാരങ്ങളും സുന്നത്ത് നിസ്കാരങ്ങളും കൃത്യമായി പാലിച്ച് റബ്ബിന്റെ സാമീപ്യം നേടാൻ ശ്രമിക്കുക.",
+            "റമദാൻ 6: ദാനധർമ്മങ്ങൾ (സ്വദഖ) വർദ്ധിപ്പിക്കേണ്ട കാലമാണിത്. നമ്മുടെ ചെറിയ സഹായങ്ങൾ പോലും മറ്റുള്ളവർക്ക് വലിയ ആശ്വാസമാകും.",
+            "റമദാൻ 7: അല്ലാഹുവിലേക്ക് പശ്ചാത്താപത്തോടെ മടങ്ങുക (തൗബ). നമ്മുടെ മുൻകാല തെറ്റുകൾക്ക് മാപ്പ് ചോദിക്കാം.",
+            "റമദാൻ 8: മാതാപിതാക്കളെയും ബന്ധുക്കളെയും ചേർത്തുപിടിക്കാനും അവരോടൊപ്പം നോമ്പ് തുറക്കാനും സമയം കണ്ടെത്താം.",
+            "റമദാൻ 9: മനസ്സിലെ അസൂയയും വിദ്വേഷവും വെടിഞ്ഞ് പരസ്പരം സ്നേഹവും സമാധാനവും പങ്കുവെക്കാം.",
+            "റമദാൻ 10: റമദാനിന്റെ ആദ്യ പത്ത് ദിവസങ്ങൾ കാരുണ്യത്തിന്റേതാണ്. അല്ലാഹുവിന്റെ അപാരമായ കാരുണ്യം നമ്മിലേക്കും വർഷിക്കപ്പെടട്ടെ.",
+            "റമദാൻ 11: പ്രാർത്ഥനകൾക്ക് (ദുആ) ഉത്തരം ലഭിക്കുന്ന വേളകളാണ് നോമ്പ് തുറക്കുന്നതിനും അത്താഴത്തിനും മുമ്പുള്ള സമയങ്ങൾ.",
+            "റമദാൻ 12: അനാഥരെയും സാധുക്കളെയും സഹായിക്കുക എന്നത് നോമ്പുകാരന്റെ മുഖ്യ കർമ്മങ്ങളിൽ പെട്ടതാണ്.",
+            "റമദാൻ 13: കോപത്തെ നിയന്ത്രിക്കാനും ക്ഷമ ശീലിക്കാനുമുള്ള വലിയൊരു പരിശീലനക്കളിയാണ് ഈ വിശുദ്ധ മാസം.",
+            "റമദാൻ 14: ഭക്ഷണത്തോട് കാണിക്കുന്ന മിതത്വം നമ്മുടെ ശരീരത്തിനും മനസ്സിനും ഒരുപോലെ ആരോഗ്യവും ഉന്മേഷവും നൽകുന്നു.",
+            "റമദാൻ 15: റമദാൻ പകുതി പിന്നിടുമ്പോൾ നമ്മുടെ ആത്മീയ ലക്ഷ്യങ്ങൾ വീണ്ടും പുതുക്കിപ്പണിയാം.",
+            "റമദാൻ 16: റമദാനിന്റെ രണ്ടാം പത്ത് പാപമോചനത്തിന്റേതാണ് (മഗ്ഫിറത്). റബ്ബിനോട് പാപങ്ങൾ പൊറുത്തുതരാൻ യാചിക്കാം.",
+            "റമദാൻ 17: ബദ്ർ രാവിന്റെ ഓർമ്മപ്പെടുത്തലുകൾ. പ്രതിസന്ധികളെയും പരീക്ഷണങ്ങളെയും വിശ്വാസത്തോടെ നേരിടുക.",
+            "റമദാൻ 18: രാത്രിയിലെ തഹജ്ജുദ് നിസ്കാരങ്ങളും ഖുർആൻ പാരായണവും നമ്മുടെ ജീവിതത്തിന് വെളിച്ചം നൽകട്ടെ.",
+            "റമദാൻ 19: പരലോക ചിന്ത മനസ്സിൽ നിറച്ച് സൽകർമ്മങ്ങളിൽ മാത്രം ശ്രദ്ധ കേന്ദ്രീകരിക്കാൻ ഈ ദിനം ഉപകരിക്കട്ടെ.",
+            "റമദാൻ 20: അല്ലാഹുവിന്റെ പൊരുത്തം മാത്രം ആഗ്രഹിച്ചുകൊണ്ട് ബാക്കി വന്ന റമദാൻ ദിവസങ്ങളെ സജീവമാക്കാം.",
+            "റമദാൻ 21: റമദാനിന്റെ അവസാന പത്ത് ദിവസങ്ങളിലേക്ക് പ്രവേശിക്കുന്നു. നരകമോചനത്തിന്റെ ദിനങ്ങൾ.",
+            "റമദാൻ 22: ഇഅ്തികാഫ് ഇരിക്കാനും ആരാധനകളിൽ കൂടുതൽ മുഴുകാനും പറ്റിയ ഏറ്റവും ഉത്തമമായ സമയമാണിത്.",
+            "റമദാൻ 23: ആയിരം മാസേക്കാൾ പുണ്യമുള്ള ലൈലത്തുൽ ഖദ്ർ രാവ് പ്രതീക്ഷിക്കപ്പെടുന്ന ഒറ്റയാഴ്ച ദിവസങ്ങളിൽ ജാഗ്രത പുലർത്താം.",
+            "റമദാൻ 24: കൂടുതൽ ഇസ്തിഗ്ഫാറും (പാപമോചന പ്രാർത്ഥനയും) ദുആകളും ജീവിതത്തിന്റെ ഭാഗമാക്കുക.",
+            "റമദാൻ 25: നോമ്പ് നോറ്റുകൊണ്ട് ജോലി ചെയ്യുന്നതിലും കുടുംബത്തെ പരിപാലിക്കുന്നതിലും വലിയ പ്രതിഫലമുണ്ട്.",
+            "റമദാൻ 26: മറ്റുള്ളവരുടെ കുറ്റങ്ങൾ കാണാതെ നന്മകൾ മാത്രം കാണാൻ ശ്രമിക്കുന്ന വിശാലമായ മനസ്സ് വളർത്തിയെടുക്കാം.",
+            "റമദാൻ 27: ലൈലത്തുൽ ഖദ്ർ പ്രതീക്ഷിക്കപ്പെടുന്ന സുപ്രധാന രാവ്. ഈ രാത്രി മുഴുവൻ പ്രാർത്ഥനകളിലും ഇബാദത്തുകളിലും കഴിയാം.",
+            "റമദാൻ 28: റമദാനിൽ നേടിയെടുത്ത നല്ല ശീലങ്ങൾ ഈ മാസത്തിന് ശേഷവും തുടരാൻ ദൃഢനിശ്ചയം ചെയ്യുക.",
+            "റമദാൻ 29: ഫിത്ർ സക്കാത്ത് കൃത്യസമയത്ത് നൽകി പാവങ്ങളുടെ പെരുന്നാൾ സന്തോഷത്തിൽ പങ്കാളികളാകാം.",
+            "റമദാൻ 30: റമദാനോട് വിടപറയുമ്പോൾ നമ്മുടെ നോമ്പുകളും പ്രാർത്ഥനകളും അല്ലാഹു സ്വീകരിക്കട്ടെയെന്ന് പ്രാർത്ഥിക്കാം. ഏവർക്കും സന്തോഷം നിറഞ്ഞ പെരുന്നാൾ ആശംസകൾ!"
+        ];
+
+        const daysGrid = document.getElementById('daysGrid');
+
+        function loadRamadanDays() {
+            daysGrid.innerHTML = "";
+            ramadanData.forEach((text, index) => {
+                const dayNum = index + 1;
+                const card = document.createElement('div');
+                card.className = 'day-card';
+                card.innerHTML = `
+                    <div>
+                        <span class="day-number">ദിവസം ${dayNum}</span>
+                        <p class="day-text">${text}</p>
+                    </div>
+                    <button class="copy-btn" onclick="copyText(this, \`${text}\`)">ടെക്സ്റ്റ് കോപ്പി ചെയ്യുക</button>
+                `;
+                daysGrid.appendChild(card);
+            });
+        }
+
+        function copyText(button, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.innerText;
+                button.innerText = "കോപ്പി ചെയ്തു! ✓";
+                button.style.background = "#d4af37";
+                button.style.color = "#1b4d3e";
+                setTimeout(() => {
+                    button.innerText = originalText;
+                    button.style.background = "#1b4d3e";
+                    button.style.color = "#ffffff";
+                }, 2000);
+            });
+        }
+
+        window.onload = loadRamadanDays;
+    </script>
+</body>
+</html>

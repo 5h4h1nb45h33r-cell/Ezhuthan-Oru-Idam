@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>എഴുത്തിന്റെ ലോകത്തേക്ക് ഒരു വഴിനടത്തം - എഴുതാൻ ഒരു ഇടം</title>
+    <!-- Google Malayalam Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #111;
+            line-height: 1.6;
+        }
+
+        /* Top Bar */
+        .top-banner-bar {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 6px 15px;
+            font-size: 12px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        .top-banner-bar a {
+            color: #ffcc00;
+            text-decoration: none;
+        }
+
+        /* Main Wrapper - Made Responsive */
+        .wrapper {
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            min-height: 100vh;
+        }
+
+        /* Header Section */
+        header {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #cc0000;
+        }
+
+        .logo-area h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #111;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-area h1 a {
+            color: #111;
+            text-decoration: none;
+        }
+
+        /* Navigation Menu - Scrollable on Mobile */
+        .main-nav {
+            background: #111;
+            padding: 0 15px;
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .main-nav::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 0;
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .main-nav a:hover {
+            color: #ffcc00;
+        }
+
+        /* Article Container */
+        .article-container {
+            padding: 20px 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Top Action Bar (Back Home on Right) */
+        .article-top-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .back-home-top {
+            display: inline-block;
+            background: #111;
+            color: white;
+            padding: 6px 14px;
+            text-decoration: none;
+            font-size: 13px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .back-home-top:hover {
+            background: #cc0000;
+        }
+
+        /* Bottom Action Bar (WhatsApp Share on Far Right) */
+        .article-bottom-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .whatsapp-share-icon-btn {
+            background: #25d366;
+            color: white;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .whatsapp-share-icon-btn:hover {
+            background: #1ebe5d;
+            transform: scale(1.05);
+        }
+
+        .whatsapp-share-icon-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .article-category {
+            font-size: 14px;
+            font-weight: bold;
+            color: #cc0000;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .article-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #004276;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .article-meta {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .article-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .article-content p {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 20px;
+            background: #111;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .back-home:hover {
+            background: #cc0000;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: #888;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+
+        /* Responsive Breakpoints for Mobile */
+        @media (max-width: 768px) {
+            .article-container {
+                padding: 15px 15px;
+            }
+
+            .logo-area h1 {
+                font-size: 26px;
+            }
+
+            .article-title {
+                font-size: 21px;
+            }
+
+            .top-banner-bar {
+                justify-content: center;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <!-- Header -->
+        <header>
+            <div class="logo-area">
+                <h1><a href="index.html">എഴുതാൻ ഒരു ഇടം</a></h1>
+            </div>
+        </header>
+
+        <!-- Full Article Section -->
+        <div class="article-container">
+            
+            <!-- Top Action Option: Back to Home aligned to Right -->
+            <div class="article-top-actions">
+                <a href="index.html" class="back-home-top">&larr; ഹോം പേജിലേക്ക്</a>
+            </div>
+
+            <h1 class="article-title">യൂസഫ് നബി (അ)</h1>
+            <div class="article-meta"></div>
+
+
+            <div class="article-content">
+                <p>STORY NOT UPLOADED PLEASE WAIT</p>
+
+            </div>
+
+            <!-- Bottom Action Bar: WhatsApp Share Button (Paper Aeroplane Logo) placed on the far right -->
+            <div class="article-bottom-actions">
+                <button onclick="shareOnWhatsApp()" class="whatsapp-share-icon-btn" title="വാട്സാപ്പിൽ ഷെയർ ചെയ്യുക">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 എഴുതാൻ ഒരു ഇടം. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript for Follow State & WhatsApp Share -->
+    <script>
+        let defaultFollowers = 2500;
+
+        window.onload = function() {
+            let savedFollowers = localStorage.getItem('totalFollowers');
+            let isFollowed = localStorage.getItem('isFollowed');
+
+            if (savedFollowers) {
+                document.getElementById('countNumber').innerText = savedFollowers;
+            } else {
+                document.getElementById('countNumber').innerText = defaultFollowers;
+            }
+
+            if (isFollowed === 'true') {
+                let btnElement = document.getElementById('followBtn');
+                btnElement.innerText = "ഫോളോ ചെയ്യുന്നുണ്ട്";
+                btnElement.classList.add('followed');
+            }
+        };
+
+        function toggleFollow() {
+            let isFollowed = localStorage.getItem('isFollowed');
+            const countElement = document.getElementById('countNumber');
+            const btnElement = document.getElementById('followBtn');
+
+            if (isFollowed !== 'true') {
+                let currentCount = localStorage.getItem('totalFollowers');
+                let newCount = currentCount ? parseInt(currentCount) + 1 : defaultFollowers + 1;
+
+                localStorage.setItem('totalFollowers', newCount);
+                localStorage.setItem('isFollowed', 'true');
+
+                countElement.innerText = newCount;
+                btnElement.innerText = "ഫോളോ ചെയ്യുന്നുണ്ട്";
+                btnElement.classList.add('followed');
+            }
+        }
+
+        /* WhatsApp Share Function */
+        function shareOnWhatsApp() {
+            const articleTitle = document.querySelector('.article-title').innerText;
+            const articleUrl = window.location.href;
+            const shareText = `വായിക്കൂ: ${articleTitle}\n${articleUrl}`;
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>

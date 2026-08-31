@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>വിശുദ്ധ ക്വുർആൻ - എഴുതാൻ ഒരു ഇടം</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700&family=Amiri&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Anek Malayalam',sans-serif}
+        body{background:#f0f4f1;color:#111;line-height:1.5}
+        .wrapper{width:980px;margin:0 auto;background:#fff;box-shadow:0 0 10px rgba(0,0,0,0.1);min-height:100vh}
+        
+        /* Header Section with Home Button on Top Right */
+        header{padding:12px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1b4d3e}
+        .logo-area{display:flex;align-items:center;gap:12px}
+        .site-logo{width:45px;height:45px;border-radius:50%;object-fit:cover;border:2px solid #1b4d3e}
+        .logo-area h1{font-size:26px;color:#1b4d3e}
+        
+        .home-btn {
+            background: #1b4d3e;
+            color: #fff;
+            text-decoration: none;
+            padding: 7px 15px;
+            font-size: 13.5px;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .home-btn:hover {
+            background: #123528;
+        }
+
+        .quran-banner{background:linear-gradient(135deg,#1b4d3e,#2d6a4f);color:#fff;text-align:center;padding:25px 15px;margin:15px;border-radius:6px}
+        .quran-banner h2{font-size:26px;margin-bottom:5px}
+        .quran-banner p{font-size:14px;color:#e2f0d9}
+        
+        .surah-container{padding:0 15px 20px 15px}
+        .section-title{font-size:15px;font-weight:700;color:#1b4d3e;border-bottom:2px solid #1b4d3e;padding-bottom:4px;margin-bottom:12px;text-transform:uppercase}
+        
+        /* Compact Surah Grid */
+        .surah-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+        .surah-card{background:#f9fbf9;border:1px solid #d8e2dc;border-radius:4px;padding:8px;text-align:center;cursor:pointer;transition:0.2s}
+        .surah-card:hover{background:#1b4d3e;color:#fff;border-color:#1b4d3e}
+        .surah-card:hover .surah-number,.surah-card:hover .surah-name-ar,.surah-card:hover .surah-name-ml{color:#fff}
+        .surah-number{font-size:11px;color:#666}
+        .surah-name-ar{font-family:'Amiri',serif;font-size:18px;color:#1b4d3e;margin:2px 0}
+        .surah-name-ml{font-size:13.5px;font-weight:600}
+        
+        #reader-view{display:none;padding:0 15px 20px 15px}
+        .back-btn{background:#1b4d3e;color:#fff;border:none;padding:6px 14px;border-radius:4px;cursor:pointer;font-weight:600;margin-bottom:15px}
+        .surah-title-box{text-align:center;background:#eaf4f0;padding:12px;border-radius:4px;margin-bottom:12px;border:1px solid #c2dcd0}
+        .surah-title-box h3{font-family:'Amiri',serif;font-size:22px;color:#1b4d3e}
+        .bismillah{font-family:'Amiri',serif;font-size:20px;text-align:center;color:#1b4d3e;margin:10px 0}
+        .ayah-box{background:#fff;border:1px solid #e0e0e0;border-radius:4px;padding:12px;margin-bottom:10px}
+        .ayah-arabic{font-family:'Amiri',serif;font-size:20px;text-align:right;color:#0b251a;margin-bottom:6px;line-height:1.8}
+        .ayah-translation{font-size:13.5px;color:#333;border-top:1px dashed #eee;padding-top:6px}
+        .ayah-number-badge{display:inline-block;background:#1b4d3e;color:#fff;font-size:10.5px;padding:2px 5px;border-radius:3px;margin-bottom:5px}
+        
+        footer{background:#123528;color:#fff;text-align:center}
+        .footer-bottom{background:#0b251a;padding:15px;font-size:12px;color:#aaa}
+        .copyright-owner{margin-top:3px;color:#ffcc00;font-size:11.5px}
+        
+        @media(max-width:768px){.surah-grid{grid-template-columns:repeat(2,1fr)}}
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="logo-area">
+                <img src="logo.jpeg" alt="Logo" class="site-logo">
+                <h1>എഴുതാൻ ഒരു ഇടം</h1>
+            </div>
+            <a href="index.html" class="home-btn">Home</a>
+        </header>
+
+        <div class="quran-banner">
+            <h2>القرآن الكريم</h2>
+            <p>വിശുദ്ധ ക്വുർആൻ - പാരായണവും പരിഭാഷയും</p>
+        </div>
+
+        <div class="surah-container" id="surah-list-view">
+            <div class="section-title">ക്വുർആൻ സൂറത്തുകൾ (114 അധ്യായങ്ങൾ)</div>
+            <div class="surah-grid" id="surahGrid"></div>
+        </div>
+
+        <div id="reader-view">
+            <button class="back-btn" onclick="showSurahList()">← സൂറത്തുകളുടെ പട്ടികയിലേക്ക്</button>
+            <div class="surah-title-box" id="surahTitleHeader"></div>
+            <div class="bismillah" id="bismillahText">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div id="ayahsContainer"></div>
+        </div>
+
+        <footer>
+            <div class="footer-bottom">
+                <p>&copy; 2026 എഴുതാൻ ഒരു ഇടം. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
+                <p class="copyright-owner">Copyright Claimed by <strong>THITTAYIL SHAHIN BASHEER</strong></p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const surahsData = [
+            {number: 1, nameAr: "الفاتحة", nameMl: "അൽ ഫാതിഹ"}, {number: 2, nameAr: "البقرة", nameMl: "അൽ ബഖറ"},
+            {number: 3, nameAr: "آل عمران", nameMl: "ആലു ഇംറാൻ"}, {number: 4, nameAr: "النساء", nameMl: "അന്നിസാഅ്"},
+            {number: 5, nameAr: "المائدة", nameMl: "അൽ മാഇദ"}, {number: 6, nameAr: "الأنعام", nameMl: "അൽ അൻആമ്"},
+            {number: 7, nameAr: "الأعراف", nameMl: "അൽ അഅ്റാഫ്"}, {number: 8, nameAr: "الأنفال", nameMl: "അൽ അൻഫാൽ"},
+            {number: 9, nameAr: "التوبة", nameMl: "അത്തൗബ"}, {number: 10, nameAr: "يونس", nameMl: "യൂനുസ്"},
+            {number: 11, nameAr: "هود", nameMl: "ഹൂദ്"}, {number: 12, nameAr: "يوسف", nameMl: "യൂസുഫ്"},
+            {number: 13, nameAr: "الرعد", nameMl: "അർ റഅ്ദ്"}, {number: 14, nameAr: "إراهيم", nameMl: "ഇബ്രാഹിം"},
+            {number: 15, nameAr: "الحجر", nameMl: "അൽ ഹിജ്ർ"}, {number: 16, nameAr: "النحل", nameMl: "അന്നഹ്ൽ"},
+            {number: 17, nameAr: "الإسراء", nameMl: "അൽ ഇസ്രാഅ്"}, {number: 18, nameAr: "الكهف", nameMl: "അൽ കഹ്ഫ്"},
+            {number: 19, nameAr: "مريم", nameMl: "മർയം"}, {number: 20, nameAr: "طه", nameMl: "ത്വാഹാ"},
+            {number: 21, nameAr: "الأنبياء", nameMl: "അൽ അൻബിയാഅ്"}, {number: 22, nameAr: "الحج", nameMl: "അൽ ഹജ്ജ്"},
+            {number: 23, nameAr: "المؤمنون", nameMl: "അൽ മുഅ്മിനൂൻ"}, {number: 24, nameAr: "النور", nameMl: "അന്നൂർ"},
+            {number: 25, nameAr: "الفرقان", nameMl: "അൽ ഫുർഖാൻ"}, {number: 26, nameAr: "الشعراء", nameMl: "അശ്ശുഅറാഅ്"},
+            {number: 27, nameAr: "النمل", nameMl: "അന്നംല്"}, {number: 28, nameAr: "القصص", nameMl: "അൽ ഖസസ്"},
+            {number: 29, nameAr: "العنكبوت", nameMl: "അൽ അൻകബൂത്"}, {number: 30, nameAr: "الروم", nameMl: "അർ റൂം"},
+            {number: 31, nameAr: "لقمان", nameMl: "ലുഖ്മാൻ"}, {number: 32, nameAr: "السجدة", nameMl: "അസ്സജദ"},
+            {number: 33, nameAr: "الأحزاب", nameMl: "അൽ അഹ്സാബ്"}, {number: 34, nameAr: "سبأ", nameMl: "സബഅ്"},
+            {number: 35, nameAr: "فاطر", nameMl: "ഫാത്വിർ"}, {number: 36, nameAr: "يس", nameMl: "യാസീൻ"},
+            {number: 37, nameAr: "الصافات", nameMl: "അസ്സ്വാഫാത്ത്"}, {number: 38, nameAr: "ص", nameMl: "സ്വദ്"},
+            {number: 39, nameAr: "الزمر", nameMl: "അസ്സുമർ"}, {number: 40, nameAr: "غافر", nameMl: "ഗാഫിർ"},
+            {number: 41, nameAr: "فصلت", nameMl: "ഫുസ്സിലത്ത്"}, {number: 42, nameAr: "الشورى", nameMl: "അശ്ശൂറാ"},
+            {number: 43, nameAr: "الزخرف", nameMl: "അസ്സുഖ്റുഫ്"}, {number: 44, nameAr: "الدخان", nameMl: "അദ്ദുഖാൻ"},
+            {number: 45, nameAr: "الجاثية", nameMl: "അൽ ജാഥിയ"}, {number: 46, nameAr: "الأحقاف", nameMl: "അൽ അഹ്ഖാഫ്"},
+            {number: 47, nameAr: "محمد", nameMl: "മുഹമ്മദ്"}, {number: 48, nameAr: "الفتح", nameMl: "അൽ ഫത്ഹ്"},
+            {number: 49, nameAr: "الحجرات", nameMl: "അൽ ഹുജുറാത്ത്"}, {number: 50, nameAr: "ق", nameMl: "ഖാഫ്"},
+            {number: 51, nameAr: "الذاريات", nameMl: "അദ്ദാരിയാത്ത്"}, {number: 52, nameAr: "الطور", nameMl: "അത്വൂർ"},
+            {number: 53, nameAr: "النجم", nameMl: "അന്നജ്മ്"}, {number: 54, nameAr: "القمر", nameMl: "അൽ ഖമർ"},
+            {number: 55, nameAr: "الرحمن", nameMl: "അർ റഹ്മാൻ"}, {number: 56, nameAr: "الواقعة", nameMl: "അൽ വാഖിഅ"},
+            {number: 57, nameAr: "الحديد", nameMl: "അൽ ഹദീദ്"}, {number: 58, nameAr: "المجادلة", nameMl: "അൽ മുജാദില"},
+            {number: 59, nameAr: "الحشر", nameMl: "അൽ ഹശ്ർ"}, {number: 60, nameAr: "الممتحنة", nameMl: "അൽ മുുംതഹന"},
+            {number: 61, nameAr: "الصف", nameMl: "അസ്സഫ്"}, {number: 62, nameAr: "الجمعة", nameMl: "അൽ ജുമുഅ"},
+            {number: 63, nameAr: "المنافقون", nameMl: "അൽ മുനാഫിഖൂൻ"}, {number: 64, nameAr: "التغابن", nameMl: "അത്തഘാബുൻ"},
+            {number: 65, nameAr: "الطلاق", nameMl: "അത്വലാഖ്"}, {number: 66, nameAr: "التحريم", nameMl: "അത്തഹ്റീം"},
+            {number: 67, nameAr: "الملك", nameMl: "അൽ മുൽക്ക്"}, {number: 68, nameAr: "القلم", nameMl: "അൽ ഖലം"},
+            {number: 69, nameAr: "الحاقة", nameMl: "അൽ ഹാഖ"}, {number: 70, nameAr: "المعارج", nameMl: "അൽ മആരിജ്"},
+            {number: 71, nameAr: "نوح", nameMl: "നൂഹ്"}, {number: 72, nameAr: "الجن", nameMl: "അൽ ജിന്ന്"},
+            {number: 73, nameAr: "المزمل", nameMl: "അൽ മുസ്സമ്മിൽ"}, {number: 74, nameAr: "المدثر", nameMl: "അൽ മുദ്ദഥ്ഥിർ"},
+            {number: 75, nameAr: "القيامة", nameMl: "അൽ ക്വിയാമ"}, {number: 76, nameAr: "الإنسان", nameMl: "അൽ ഇൻസാൻ"},
+            {number: 77, nameAr: "المرسلات", nameMl: "അൽ മുർസലാത്ത്"}, {number: 78, nameAr: "النبأ", nameMl: "അന്നബഅ്"},
+            {number: 79, nameAr: "النازعات", nameMl: "അന്നാസിയാത്ത്"}, {number: 80, nameAr: "عبس", nameMl: "അബസ"},
+            {number: 81, nameAr: "التكوير", nameMl: "അത്തക്വീർ"}, {number: 82, nameAr: "الإنفطار", nameMl: "അൽ ഇൻഫിത്വാർ"},
+            {number: 83, nameAr: "المطففين", nameMl: "അൽ മുത്വിഫീൻ"}, {number: 84, nameAr: "الإنشقاق", nameMl: "അൽ ഇൻശിഖാഖ്"},
+            {number: 85, nameAr: "البروج", nameMl: "അൽ ബുറൂജ്"}, {number: 86, nameAr: "الطارق", nameMl: "അത്വാരിഖ്"},
+            {number: 87, nameAr: "الأعلى", nameMl: "അൽ അഅ് ലാ"}, {number: 88, nameAr: "الغاشية", nameMl: "അൽ ഗാശിയ"},
+            {number: 89, nameAr: "الفجر", nameMl: "അൽ ഫജ്ർ"}, {number: 90, nameAr: "البلد", nameMl: "അൽ ബലദ്"},
+            {number: 91, nameAr: "الشمس", nameMl: "അശ്ശംസ്"}, {number: 92, nameAr: "الليل", nameMl: "അല്ലൈൽ"},
+            {number: 93, nameAr: "الضحى", nameMl: "അദ്ദുഹാ"}, {number: 94, nameAr: "الشرح", nameMl: "അശ്ശർഹ്"},
+            {number: 95, nameAr: "التين", nameMl: "അത്തീൻ"}, {number: 96, nameAr: "العلق", nameMl: "അൽ അലഖ്"},
+            {number: 97, nameAr: "القدر", nameMl: "അൽ ഖദ്ർ"}, {number: 98, nameAr: "البينة", nameMl: "അൽ ബയ്യിന"},
+            {number: 99, nameAr: "الزلزلة", nameMl: "അസ്സൽസലത്"}, {number: 100, nameAr: "العاديات", nameMl: "അൽ ആദിയാത്ത്"},
+            {number: 101, nameAr: "القارعة", nameMl: "അൽ ഖാരിഅ"}, {number: 102, nameAr: "التكاثر", nameMl: "അത്തകാഥുർ"},
+            {number: 103, nameAr: "العصر", nameMl: "അൽ അസ്ർ"}, {number: 104, nameAr: "الهمزة", nameMl: "അൽ ഹുമദ"},
+            {number: 105, nameAr: "الفيل", nameMl: "അൽ ഫീൽ"}, {number: 106, nameAr: "قريش", nameMl: "ഖുറൈശ്"},
+            {number: 107, nameAr: "الماعون", nameMl: "അൽ മാഊൻ"}, {number: 108, nameAr: "الككوثر", nameMl: "അൽ കൗഥർ"},
+            {number: 109, nameAr: "الكافرون", nameMl: "അൽ കാഫിറൂൻ"}, {number: 110, nameAr: "النصر", nameMl: "അന്നസ്ർ"},
+            {number: 111, nameAr: "المسد", nameMl: "അൽ മസദ്"}, {number: 112, nameAr: "الإخلاص", nameMl: "അൽ ഇഖ്‌ലാസ്"},
+            {number: 113, nameAr: "الفلق", nameMl: "അൽ ഫലഖ്"}, {number: 114, nameAr: "الناس", nameMl: "അന്നാസ്"}
+        ];
+
+        const surahGrid = document.getElementById('surahGrid');
+        surahsData.forEach(surah => {
+            let card = document.createElement('div');
+            card.className = 'surah-card';
+            card.onclick = () => loadSurahContent(surah.number, surah.nameAr, surah.nameMl);
+            card.innerHTML = `<div class="surah-number">${surah.number}</div><div class="surah-name-ar">${surah.nameAr}</div><div class="surah-name-ml">${surah.nameMl}</div>`;
+            surahGrid.appendChild(card);
+        });
+
+        async function loadSurahContent(surahNum, nameAr, nameMl) {
+            document.getElementById('surah-list-view').style.display = 'none';
+            document.getElementById('reader-view').style.display = 'block';
+            document.getElementById('surahTitleHeader').innerHTML = `<h3>سورة ${nameAr} (${nameMl})</h3><p>സൂറത്ത് നമ്പർ: ${surahNum}</p>`;
+            const ayahsContainer = document.getElementById('ayahsContainer');
+            ayahsContainer.innerHTML = '<p style="text-align:center; padding: 15px;">ലോഡ് ചെയ്യുന്നു...</p>';
+            document.getElementById('bismillahText').style.display = (surahNum === 9) ? 'none' : 'block';
+
+            try {
+                let [arabicRes, malayalamRes] = await Promise.all([
+                    fetch(`https://api.alquran.cloud/v1/surah/${surahNum}`),
+                    fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/ml.abdulhameed`)
+                ]);
+                let arabicData = await arabicRes.json();
+                let malayalamData = await malayalamRes.json();
+
+                let ayahsHTML = '';
+                for (let i = 0; i < arabicData.data.ayahs.length; i++) {
+                    let ayahNum = arabicData.data.ayahs[i].numberInSurah;
+                    let arabicText = arabicData.data.ayahs[i].text;
+                    let mlText = malayalamData.data.ayahs[i].text;
+
+                    ayahsHTML += `<div class="ayah-box"><span class="ayah-number-badge">ആയത്ത് ${ayahNum}</span><div class="ayah-arabic">${arabicText}</div><div class="ayah-translation"><strong>പരിഭാഷ:</strong> ${mlText}</div></div>`;
+                }
+                ayahsContainer.innerHTML = ayahsHTML;
+            } catch (error) {
+                ayahsContainer.innerHTML = '<p style="text-align:center; color:red; padding:15px;">ഡാറ്റ ലഭ്യമാക്കുന്നതിൽ തടസ്സം നേരിട്ടു.</p>';
+            }
+            window.scrollTo({top:0, behavior:'smooth'});
+        }
+
+        function showSurahList() {
+            document.getElementById('reader-view').style.display = 'none';
+            document.getElementById('surah-list-view').style.display = 'block';
+            window.scrollTo({top:0, behavior:'smooth'});
+        }
+    </script>
+</body>
+</html>

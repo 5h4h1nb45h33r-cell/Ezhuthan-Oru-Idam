@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>എഴുത്തിന്റെ ലോകത്തേക്ക് ഒരു വഴിനടത്തം - എഴുതാൻ ഒരു ഇടം</title>
+    <!-- Google Malayalam Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #111;
+            line-height: 1.6;
+        }
+
+        /* Top Bar */
+        .top-banner-bar {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 6px 15px;
+            font-size: 12px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        .top-banner-bar a {
+            color: #ffcc00;
+            text-decoration: none;
+        }
+
+        /* Main Wrapper - Made Responsive */
+        .wrapper {
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            min-height: 100vh;
+        }
+
+        /* Header Section */
+        header {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #cc0000;
+        }
+
+        .logo-area h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #111;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-area h1 a {
+            color: #111;
+            text-decoration: none;
+        }
+
+        /* Navigation Menu - Scrollable on Mobile */
+        .main-nav {
+            background: #111;
+            padding: 0 15px;
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .main-nav::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 0;
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .main-nav a:hover {
+            color: #ffcc00;
+        }
+
+        /* Article Container */
+        .article-container {
+            padding: 20px 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Top Action Bar (Back Home on Right) */
+        .article-top-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .back-home-top {
+            display: inline-block;
+            background: #111;
+            color: white;
+            padding: 6px 14px;
+            text-decoration: none;
+            font-size: 13px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .back-home-top:hover {
+            background: #cc0000;
+        }
+
+        /* Bottom Action Bar (WhatsApp Share on Far Right) */
+        .article-bottom-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .whatsapp-share-icon-btn {
+            background: #25d366;
+            color: white;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .whatsapp-share-icon-btn:hover {
+            background: #1ebe5d;
+            transform: scale(1.05);
+        }
+
+        .whatsapp-share-icon-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .article-category {
+            font-size: 14px;
+            font-weight: bold;
+            color: #cc0000;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .article-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #004276;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .article-meta {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .article-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .article-content p {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 20px;
+            background: #111;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .back-home:hover {
+            background: #cc0000;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: #888;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+
+        /* Responsive Breakpoints for Mobile */
+        @media (max-width: 768px) {
+            .article-container {
+                padding: 15px 15px;
+            }
+
+            .logo-area h1 {
+                font-size: 26px;
+            }
+
+            .article-title {
+                font-size: 21px;
+            }
+
+            .top-banner-bar {
+                justify-content: center;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <!-- Header -->
+        <header>
+            <div class="logo-area">
+                <h1><a href="index.html">എഴുതാൻ ഒരു ഇടം</a></h1>
+            </div>
+        </header>
+
+        <!-- Full Article Section -->
+        <div class="article-container">
+            
+            <!-- Top Action Option: Back to Home aligned to Right -->
+            <div class="article-top-actions">
+                <a href="index.html" class="back-home-top">&larr; ഹോം പേജിലേക്ക്</a>
+            </div>
+
+            <h1 class="article-title">ഹാജറ ബീവി</h1>
+            <div class="article-meta">മനുഷ്യകുലത്തിന്റെ ആദ്യ മാതാവ്</div>
+            <div class="article-content">
+                <p>ആദിമ മനുഷ്യകുലത്തിന്റെ ആദ്യ വനിതയാണ് ഹവ്വാ ബീവി (റ)</p>
+
+സ്വര്‍ഗീയ ഭവനത്തിലെ ആനന്ദദായകമായ നിമിഷങ്ങള്‍ക്കിടയിലും ആദം നബി (അ) നേരിടുന്ന ഏകാന്തതയുടെ വിരസതക്ക് വിരാമമായാണ് അല്ലാഹു ഇണയായി ഹവ്വാ (റ) യെ സമ്മാനിക്കുന്നത്.</p>
+
+ഹവ്വാ ബീവിയുടെ സൃഷ്ടിപ്പിലും സ്വര്‍ഗപ്രവേശനത്തിലും പണ്ഡിതന്‍മാര്‍ക്കിടയില്‍ ഏറെ ഭിന്നതകള്‍ നിലനില്‍ക്കുന്നുണ്ട്. </p>
+
+സ്വര്‍ഗലോകത്ത് ആദം (അ) ന്റെ ഏകാന്തവാസത്തിനറുതിയായിരുന്നു ഹവ്വായുടെ സൃഷ്ടിപ്പെന്നാണ് ഇബ്‌നു അബ്ബാസ് (റ), ഇബ്‌നു മസ്ഊദ് (റ) പോലോത്ത സ്വഹാബികള്‍ അഭിപ്രായപ്പെട്ടിട്ടുള്ളത്.</p>
+
+എന്നാല്‍ ഇബ്‌നു ഇസ്ഹാഖ് (റ) നെ പോലുള്ള പണ്ഡിതന്‍മാര്‍ ആദമിന്റെ വാരിയെല്ലില്‍ നിന്ന് ഹവ്വാ ബീവി (റ) യെ സൃഷ്ടിച്ച ശേഷമായിരുന്നു ഇരുവരുടെയും സ്വര്‍ഗപ്രവേശനമെന്ന പക്ഷക്കാരാണ്.</p>
+
+ഹവ്വാ (റ) യുടെ സൃഷ്ടിപ്പ് സ്വര്‍ഗത്തില്‍ വെച്ചായിരുന്നു എന്നതാണ് പ്രബലാഭിപ്രായം.</p>
+
+സ്വര്‍ഗത്തില്‍ വെച്ച് സൃഷ്ടിക്കപ്പെട്ടതുമൂലമാണത്രെ സ്ത്രീകള്‍ സുഖലോലുകളും ആനന്ദദാഹികളുമായിത്തീര്‍ന്നത്.</p>
+
+ആദം നബി (അ) നിദ്രയിലാണ്ട സമയത്ത് ഇടതു വാരിയെല്ലെടുത്ത് അപ്രകാരം അല്ലാഹു ഹവ്വാ ബീവി (റ) യെ സൃഷ്ടിച്ചു.</p>
+
+ജീവനുള്ളതില്‍ നിന്ന് (ഹയ്യ്) സൃഷ്ടിച്ചതുമൂലമാണ് ഹവ്വാ എന്ന പേര് നല്‍കപ്പെട്ടത്.</p>
+
+ജീവൻ ഉള്ളതിൽ നിന്നും ജീവൻ ഇല്ലാത്തതിനെയും, ജീവൻ ഇല്ലാത്തതിൽ നിന്നും ജീവൻ ഉള്ളതിനെയും സൃഷ്ടിക്കാൻ കഴിവുള്ളവൻ ആണ് അല്ലാഹു...</p>
+
+ഉറക്കത്തില്‍ നിന്നുണര്‍ന്ന ആദം നബി (അ) വേഷങ്ങള്‍കൊണ്ടും ആഭരണങ്ങളാലും അണിയിച്ചൊരുക്കിയ ഒരു സ്ത്രീയെയാണ് കണ്ടത്.</p>
+
+ചുറ്റും സന്നിഹിതരായിരുന്ന മലക്കുകള്‍ ആദമിന്റെ ജ്ഞാനത്തെ പരീക്ഷിക്കാെനന്നവണ്ണം അതെന്താണെന്ന ചോദ്യമാരാഞ്ഞു.</p>
+
+ഇതൊരു സ്ത്രീയാണെന്ന് ആദം നബി (അ) മറുപടി പറഞ്ഞു. </p>
+
+എന്താണ് അവളുടെ പേര് ?</p>
+
+എന്തുകൊണ്ട് അപ്രകാരം പേരുവെച്ചു ?</p>
+
+എന്തിനുവേണ്ടി അവള്‍ സൃഷ്ടിക്കപ്പെട്ടു ?</p>
+
+എന്നിങ്ങനെയുള്ള അവരുടെ തുടര്‍ന്നുള്ള ചോദ്യത്തിന്, പേര് ഹവ്വാ എന്നാണെന്നും ജീവനുള്ളതില്‍ നിന്ന് സൃഷ്ടിക്കപ്പെട്ടതു മൂലമാണ് അപ്രകാരം പേരുനല്‍കപ്പെട്ടതെന്നും തങ്ങള്‍ക്ക് പരസ്പരം ജീവിക്കാന്‍ വേണ്ടിയാണ് സൃഷ്ടിച്ചതെന്നും മറുപടി പറഞ്ഞു.</p>
+
+സൃഷ്ടിപ്പു സംബന്ധമായുള്ള മറ്റൊരു സംഭവം ഇപ്രകാരം പരാമര്‍ശിക്കപ്പെട്ടതായി കാണാം.</p>
+
+”ആദം (അ) ഹവ്വായെ സ്പര്‍ശിക്കാനായി കൈ നീട്ടിയപ്പോള്‍ അല്ലാഹുവിന്റെ കല്‍പനയുണ്ടായി, ഹവ്വായുടെ മഹര്‍ (വിവാഹ മൂല്യം) നല്‍കാതെ അവളെ തൊടാന്‍ പാടില്ല”.</p>
+
+എന്താണ് മഹര്‍ എന്നു ചോദിച്ചപ്പോള്‍ ‘മുഹമ്മദ് നബി (സ്വ) യുടെ പേരില്‍ പത്ത് സലാത്ത് ചൊല്ലലാണെന്ന് അല്ലാഹു അറിയിച്ചു.</p>
+
+ ആരാണ് മുഹമ്മദെന്ന് ആദം (അ) ചോദിച്ചു.</p>
+
+അത് താങ്കളുടെ പുത്രന്‍തന്നെയാണെങ്കിലും സൃഷ്ടികളില്‍വെച്ച് ശ്രേഷ്ഠനും അന്ത്യപ്രവാചകനുമാണെന്നും നബി (സ്വ) ഹേതുകമായാണ് പ്രപഞ്ചത്തിലെ സര്‍വ ചരാചരങ്ങളെയും സൃഷ്ടിച്ചതെന്നും അല്ലാഹു അറിയിച്ചു.</p>
+
+നവവധുവുമായുള്ള ആദ്യസല്ലാപവേളയില്‍ ആദം നബി (അ) പരിഭ്രമിച്ചതുമൂലമാണത്രെ മണിയറയില്‍ ഇണയെ കാണുന്നപുരുഷന്മാരുടെ ഹൃദയം തുടികൊള്ളുന്നത്.</p>
+
+സ്വര്‍ഗലോകത്തെ സര്‍വ സുഖങ്ങളും അല്ലാഹു തങ്ങളുടെ ഇംഗിതിങ്ങള്‍ക്കനുസരിച്ച് ഉപയോഗിക്കാന്‍ ആദമിനും ഹവ്വാക്കും അനുവാദം നല്‍കിയിരുന്നു.</p>
+
+നാഥന്‍ പറഞ്ഞു: ആദമേ, താങ്കളും താങ്കളുടെ ഇണയും സ്വര്‍ഗത്തില്‍ സുഖമായി താമസിച്ചുകൊള്ളുക.</p>
+
+എന്തുവേണമെങ്കിലും ആവശ്യത്തിനു ഭക്ഷിച്ചുകൊള്ളുകയും ചെയ്യുക.</p>
+
+എങ്കിലും ഈ വൃക്ഷത്തെ നിങ്ങള്‍ സമീപിച്ചുപോകരുത്.</p>
+
+ സമീപിച്ചാല്‍ നിങ്ങള്‍ അക്രമികളുടെ കൂട്ടത്തിലാകും.</p>
+
+(ആദം നബി (അ) മിന്റെ ചരിത്രത്തിൽ വിവരിച്ചിട്ടുണ്ട്)</p>
+
+ഈ വൃക്ഷമേതാണെന്നതില്‍ പണ്ഡിതന്മാര്‍ ഭിന്നാഭിപ്രായക്കാരാണ്.</p>
+
+അലി (റ) പറഞ്ഞത് ഇത് ‘കാഫൂര്‍’ ആയിരുന്നുവെന്നാണ്.</p>
+
+ഗോതമ്പായിരുന്നുവെന്നും നാരങ്ങയായിരുന്നുവെന്നും മുന്തിരിയായിരുന്നുവെന്നുമൊക്കെ അഭിപ്രായങ്ങള്‍ കാണാം.</p>
+
+ഈ വൃക്ഷത്തിലെ പഴം രുചിക്കാന്‍ ആദമിനോടും ഹവ്വായോടും ദുര്‍ബോധനം നടത്തുന്നത് സ്വര്‍ഗകവാടത്തില്‍ വെച്ചായിരുന്നുവെന്നാണ് സ്വാവി, ജമല്‍, എന്നീ തഫ്‌സീറുകള്‍ വ്യക്തമാക്കുന്നത്.</p>
+
+‘മനസ്സില്‍ ആയിരുന്നു ദുര്‍ബോധന’മെന്നാണ് ബൈളാവിയയുടെ ഭാഷ്യം.</p>
+
+ആദമിന്റെയും ഹവ്വായുടെയും സേവകനായിരുന്ന പാമ്പിനെ വശീകരിച്ച് വായില്‍ കയറി സ്വര്‍ഗത്തിലെത്തി എന്ന വ്യാഖ്യാനവും കാണാനാവും.</p>
+
+സര്‍പ്പത്തിന്റെ വായില്‍ കയറി ആദമിന്റെയും ഹവ്വയുടെയും അരികിലെത്തിയ ഇബ്‌ലീസ് അവരെ കണ്ട ഉടനെ അട്ടഹസിച്ചു.</p>
+
+ഈ സുഖാനുഭൂതികള്‍ അവര്‍ ശാശ്വതമാക്കാത്തതില്‍ അവരോട് പരിതപിക്കുകയും ചെയ്തു.</p>
+
+വിലക്കപ്പെട്ട കനി ഭുജിക്കുന്നപക്ഷം അവശാശ്വതമാക്കാനാവുമെന്നും ഇബ്‌ലീസ് കൂട്ടിച്ചേര്‍ത്തു.</p>
+
+അപ്പോഴും മടിച്ചുനിന്നിരുന്ന ആദം (അ) നെ കനി ഭുജിക്കാന്‍ പ്രേരിപ്പിച്ചത് ഹവ്വാ (റ) ആയിരുന്നു.</p>
+
+അങ്ങനെ കല്‍പനലംഘനം നടത്തിയ അവര്‍ ദുനിയാവിലേക്ക് തള്ളപ്പെട്ടു.</p>
+
+ ”ഞങ്ങളുടെ രക്ഷിതാവേ, ഞങ്ങള്‍ ഞങ്ങളോടുതന്നെ അക്രമം ചെയ്തുപോയി, ഞങ്ങള്‍ക്ക് നീ പൊറുക്കുകയും കരുണ ചെയ്യുകയും ചെയ്തില്ലെങ്കില്‍ നിശ്ചയം ഞങ്ങള്‍ പരാജിതരില്‍ പെട്ടുപോകും”</p>
+
+ഇബ്‌നു അബ്ബാസി (റ) ല്‍ നിന്ന് അബൂ സ്വാലിഹ് (റ) എന്നവര്‍ ആദമും ഹവ്വായും പാരത്രികമായ ഒരു ദിനത്തിന്റെ പകുതിയോളമാണ് താമസിച്ചതെന്ന് നിവേദനം ചെയ്തിട്ടുണ്ട്.</p>
+
+ ഭൂമിയിലെ 500 വര്‍ഷമാണിത്.</p>
+
+സ്വര്‍ഗത്തില്‍ നിന്ന് നിഷ്‌കാസിതരായ ആദം (അ) സിലോണിലെ ആദംമലയിലും ഹവ്വാ (റ) ജിദ്ദയിലും ഇബ്‌ലീസിന്റെ സഹായിയായ സര്‍പ്പം ഇസ്ഫഹാനിലുമാണ് ഇറക്കപ്പെട്ടത്.</p>
+
+ഭൂമിയിലെ നൂറു വര്‍ഷത്തെ അലച്ചിലുകള്‍ക്ക് ശേഷം മുസ്ദലിഫയില്‍ (കൂടിച്ചേര്‍ന്ന സ്ഥലം) വെച്ചായിരുന്നു ഇരുവരും കണ്ടുമുട്ടിയത്.</p>
+
+ശിഷ്ട ജീവിതത്തില്‍ ഹവ്വാ (റ) 20 പ്രസവങ്ങളിലായി നാല്‍പത് കുഞ്ഞുങ്ങള്‍ക്ക് ജന്മം നല്‍കി.</p>
+
+ഖാബീലും ഇബ്‌ലിമയുമായിരുന്നു ആദ്യപ്രസവത്തിലെ കുട്ടികള്‍. </p>
+
+നാലാം പ്രസവത്തില്‍ ഹാബീലും ലബൂദയും.</p>
+
+പുത്രന്മാരും പൗത്രികളുമായി നാലായിരം പേരുണ്ടായിരിക്കെ 930ാം വയസ്സിലാണ് ഹവ്വാ (റ) വഫാത്താകുന്നത്. ആദം നബി (അ) വഫാത്തായതിന്റെ മൂന്നു ദിവസങ്ങള്‍ക്ക് ശേഷമായിരുന്നു ഇത്.</p>
+
+ആദം (അ) ന്റെ അരികില്‍തന്നെയായിരുന്നു ഹവ്വാ (റ) യെയും മറവ് ചെയ്തിരുന്നത്</p>
+
+            </div>
+
+            <!-- Bottom Action Bar: WhatsApp Share Button (Paper Aeroplane Logo) placed on the far right -->
+            <div class="article-bottom-actions">
+                <button onclick="shareOnWhatsApp()" class="whatsapp-share-icon-btn" title="വാട്സാപ്പിൽ ഷെയർ ചെയ്യുക">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 എഴുതാൻ ഒരു ഇടം. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript for Follow State & WhatsApp Share -->
+    <script>
+        let defaultFollowers = 2500;
+
+        window.onload = function() {
+            let savedFollowers = localStorage.getItem('totalFollowers');
+            let isFollowed = localStorage.getItem('isFollowed');
+
+            if (savedFollowers) {
+                document.getElementById('countNumber').innerText = savedFollowers;
+            } else {
+                document.getElementById('countNumber').innerText = defaultFollowers;
+            }
+
+            if (isFollowed === 'true') {
+                let btnElement = document.getElementById('followBtn');
+                btnElement.innerText = "ഫോളോ ചെയ്യുന്നുണ്ട്";
+                btnElement.classList.add('followed');
+            }
+        };
+
+        function toggleFollow() {
+            let isFollowed = localStorage.getItem('isFollowed');
+            const countElement = document.getElementById('countNumber');
+            const btnElement = document.getElementById('followBtn');
+
+            if (isFollowed !== 'true') {
+                let currentCount = localStorage.getItem('totalFollowers');
+                let newCount = currentCount ? parseInt(currentCount) + 1 : defaultFollowers + 1;
+
+                localStorage.setItem('totalFollowers', newCount);
+                localStorage.setItem('isFollowed', 'true');
+
+                countElement.innerText = newCount;
+                btnElement.innerText = "ഫോളോ ചെയ്യുന്നുണ്ട്";
+                btnElement.classList.add('followed');
+            }
+        }
+
+        /* WhatsApp Share Function */
+        function shareOnWhatsApp() {
+            const articleTitle = document.querySelector('.article-title').innerText;
+            const articleUrl = window.location.href;
+            const shareText = `വായിക്കൂ: ${articleTitle}\n${articleUrl}`;
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>

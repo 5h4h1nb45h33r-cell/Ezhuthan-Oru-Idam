@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ബന്ധപ്പെടാൻ - എഴുതാൻ ഒരു ഇടം</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Anek Malayalam',sans-serif}
+        body{background:#f0f4f1;color:#111;line-height:1.5}
+        
+        /* മൊബൈൽ ഫ്രണ്ട്‌ലി ആക്കാൻ fixed width മാറ്റി max-width ഉം width: 100% ഉം നൽകിയിരിക്കുന്നു */
+        .wrapper{width:100%;max-width:980px;margin:0 auto;background:#fff;box-shadow:0 0 10px rgba(0,0,0,0.1);min-height:100vh}
+        
+        header{padding:12px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1b4d3e}
+        .logo-area{display:flex;align-items:center;gap:12px}
+        .site-logo{width:45px;height:45px;border-radius:50%;object-fit:cover;border:2px solid #1b4d3e}
+        .logo-area h1{font-size:26px;color:#1b4d3e}
+        
+        .home-btn {
+            background: #1b4d3e;
+            color: #fff;
+            text-decoration: none;
+            padding: 7px 15px;
+            font-size: 13.5px;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .home-btn:hover { background: #123528; }
+
+        .contact-container{padding:30px 20px}
+        .section-title{font-size:18px;font-weight:700;color:#1b4d3e;border-bottom:2px solid #1b4d3e;padding-bottom:6px;margin-bottom:20px;text-transform:uppercase}
+        
+        .contact-content{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+        .contact-info, .contact-form-box{background:#f9fbf9;border:1px solid #d8e2dc;border-radius:6px;padding:20px}
+        
+        .contact-info h3, .contact-form-box h3{font-size:18px;color:#1b4d3e;margin-bottom:15px}
+        .contact-info p{font-size:14.5px;color:#444;margin-bottom:12px}
+        
+        .form-group{margin-bottom:15px}
+        .form-group label{display:block;font-size:13.5px;font-weight:600;color:#1b4d3e;margin-bottom:5px}
+        .form-group input, .form-group textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;font-size:14px}
+        .form-group textarea{resize:vertical;height:100px}
+        
+        .submit-btn{background:#1b4d3e;color:#fff;border:none;padding:10px 20px;font-size:14px;font-weight:600;border-radius:4px;cursor:pointer;width:100%}
+        .submit-btn:hover{background:#123528}
+
+        footer{background:#123528;color:#fff;text-align:center}
+        .footer-bottom{background:#0b251a;padding:15px;font-size:12px;color:#aaa}
+        .copyright-owner{margin-top:3px;color:#ffcc00;font-size:11.5px}
+
+        /* മൊബൈൽ സ്ക്രീനുകൾക്കായി (<= 768px) ലേഔട്ട് ക്രമീകരിക്കുന്നു */
+        @media(max-width:768px){
+            .contact-content{grid-template-columns:1fr}
+            header{flex-direction:column;gap:10px;text-align:center}
+            .logo-area{flex-direction:column;gap:5px}
+            .logo-area h1{font-size:22px}
+            .contact-container{padding:15px 10px}
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="logo-area">
+                <img src="logo.jpeg" alt="Logo" class="site-logo">
+                <h1>എഴുതാൻ ഒരു ഇടം</h1>
+            </div>
+            <a href="index.html" class="home-btn">Home</a>
+        </header>
+
+        <div class="contact-container">
+            <div class="section-title">ഞങ്ങളെ ബന്ധപ്പെടാൻ</div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>ബന്ധപ്പെടേണ്ട വിവരങ്ങൾ</h3>
+                    <p>നിങ്ങൾക്ക് എന്തെങ്കിലും സംശയങ്ങളോ നിർദ്ദേശങ്ങളോ ഉണ്ടെങ്കിൽ താഴെ പറയുന്ന മാർഗ്ഗങ്ങളിലൂടെ ഞങ്ങളെ ബന്ധപ്പെടാവുന്നതാണ്.</p>
+                    <p><strong>സ്ഥലം:</strong> കേരളം, ഇന്ത്യ</p>
+                    <p><strong>ഇമെയിൽ:</strong> contact@ezhuthanaoruedam.com</p>
+                    <p>കൂടുതൽ വിവരങ്ങൾക്കും അപ്ഡേറ്റുകൾക്കും ഞങ്ങളുടെ വെബ്‌സൈറ്റ് സന്ദർശിക്കുക.</p>
+                </div>
+
+                <div class="contact-form-box">
+                    <h3>സന്ദേശം അയക്കുക</h3>
+                    <form onsubmit="event.preventDefault(); alert('നിങ്ങളുടെ സന്ദേശം വിജയകരമായി അയച്ചിരിക്കുന്നു!');">
+                        <div class="form-group">
+                            <label>നിങ്ങളുടെ പേര്</label>
+                            <input type="text" required placeholder="പേര് നൽകുക">
+                        </div>
+                        <div class="form-group">
+                            <label>ഇമെയിൽ വിലാസം</label>
+                            <input type="email" required placeholder="ഇമെയിൽ നൽകുക">
+                        </div>
+                        <div class="form-group">
+                            <label>സന്ദേശം</label>
+                            <textarea required placeholder="നിങ്ങളുടെ സന്ദേശം ഇവിടെ എഴുതുക..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">സന്ദേശം അയക്കുക</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-bottom">
+                <p>&copy; 2026 എഴുതാൻ ഒരു ഇടം. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
+                <p class="copyright-owner">Copyright Claimed by <strong>THITTAYIL SHAHIN BASHEER</strong></p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
+```[cite: 2]

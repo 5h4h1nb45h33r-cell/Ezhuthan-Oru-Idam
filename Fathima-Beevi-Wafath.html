@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>എഴുത്തിന്റെ ലോകത്തേക്ക് ഒരു വഴിനടത്തം - എഴുതാൻ ഒരു ഇടം</title>
+    <!-- Google Malayalam Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #111;
+            line-height: 1.6;
+        }
+
+        /* Top Bar */
+        .top-banner-bar {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 6px 15px;
+            font-size: 12px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        .top-banner-bar a {
+            color: #ffcc00;
+            text-decoration: none;
+        }
+
+        /* Main Wrapper - Made Responsive */
+        .wrapper {
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            min-height: 100vh;
+        }
+
+        /* Header Section */
+        header {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #cc0000;
+        }
+
+        .logo-area h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #111;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-area h1 a {
+            color: #111;
+            text-decoration: none;
+        }
+
+        /* Navigation Menu - Scrollable on Mobile */
+        .main-nav {
+            background: #111;
+            padding: 0 15px;
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .main-nav::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 0;
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .main-nav a:hover {
+            color: #ffcc00;
+        }
+
+        /* Article Container */
+        .article-container {
+            padding: 20px 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Top Action Bar (Back Home on Right) */
+        .article-top-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .back-home-top {
+            display: inline-block;
+            background: #111;
+            color: white;
+            padding: 6px 14px;
+            text-decoration: none;
+            font-size: 13px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .back-home-top:hover {
+            background: #cc0000;
+        }
+
+        /* Bottom Action Bar (WhatsApp Share on Far Right) */
+        .article-bottom-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .whatsapp-share-icon-btn {
+            background: #25d366;
+            color: white;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .whatsapp-share-icon-btn:hover {
+            background: #1ebe5d;
+            transform: scale(1.05);
+        }
+
+        .whatsapp-share-icon-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .article-category {
+            font-size: 14px;
+            font-weight: bold;
+            color: #cc0000;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .article-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #004276;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .article-meta {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .article-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .article-content p {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 20px;
+            background: #111;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .back-home:hover {
+            background: #cc0000;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: #888;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+
+        /* Responsive Breakpoints for Mobile */
+        @media (max-width: 768px) {
+            .article-container {
+                padding: 15px 15px;
+            }
+
+            .logo-area h1 {
+                font-size: 26px;
+            }
+
+            .article-title {
+                font-size: 21px;
+            }
+
+            .top-banner-bar {
+                justify-content: center;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <!-- Header -->
+        <header>
+            <div class="logo-area">
+                <h1><a href="index.html">എഴുതാൻ ഒരു ഇടം</a></h1>
+            </div>
+        </header>
+
+        <!-- Full Article Section -->
+        <div class="article-container">
+            
+            <!-- Top Action Option: Back to Home aligned to Right -->
+            <div class="article-top-actions">
+                <a href="index.html" class="back-home-top">&larr; ഹോം പേജിലേക്ക്</a>
+            </div>
+
+            <h1 class="article-title">ഫാത്തിമ ബീവി (റ) യുടെ വാഫാത്ത്</h1>
+            <div class="article-meta">സ്വാഗത്തിന്റെ പൂന്തോപ്പിലെക്കുള്ള മഹാറാണിയുടെ യാത്ര</div>
+            <div class="article-content">
+                <p>മദീനയിലെ ആ ചെറിയ വീടിന്റെ കോലായിൽ ഉച്ചവെയിലിന്റെ കനവും കാറ്റിന്റെ നെടുവീർപ്പും ഒരുപോലെ തളംകെട്ടി നിന്നിരുന്നു. അകത്തളത്തിൽ ഫാത്തിമ ബീവി (റ) എന്ന പ്രിയതമയുടെ തിരക്കുകൾ പെട്ടെന്ന് അവസാനിച്ചതുപോലെ അലി (റ) തോന്നി. മുറ്റത്തിറങ്ങി നിന്ന ഹസനും ഹുസൈനും (റ) മുഖത്ത് കുസൃതിയുടെ ചിരിയോടെ ഓടിനടക്കുന്നുണ്ട്. എന്നാൽ വീടിനുള്ളിൽ പതിവില്ലാത്ത ഒരു നിശബ്ദത കാവൽ നിൽക്കുന്നു.</P>
+
+അലി (റ) പതുക്കെ അകത്തേക്ക് കാലെടുത്തു വെച്ചു. ഹസനെയും ഹുസൈനെയും കുളിപ്പിച്ച്, എണ്ണതേച്ച്, തല തോർത്തി, പുത്തൻ വസ്ത്രങ്ങൾ അണിയിച്ച് അവരെ ഒരുക്കിവെച്ചിരിക്കുകയാണ് മഹതി. അപ്പോഴും അടുപ്പിൽ തീരിയുന്നില്ല, മക്കളുടെ വിശപ്പ് മാറ്റാനുള്ള ഭക്ഷണപ്പൊതികൾ ഒരുക്കുന്ന തിരക്കിലാണവൾ. കൺമുന്നിൽ തന്റെ ജീവന്റെ പാതി നെട്ടോട്ടം ഓടുമ്പോഴും, തന്നെക്കണ്ട ഭാവം പോലും നടിക്കാതെ തന്റെ ജോലികളിൽ മുഴുകിയിരിക്കുന്ന പ്രിയതമയെ അലി (റ) കൗതുകത്തോടെയും അതിശയിച്ചും നോക്കിനിന്നു.</P>
+
+പതിവായി തന്നെ കാണുമ്പോൾ  പുഞ്ചിരിയോടെ ഓടിയെത്തി നെഞ്ചോട് ചേർന്നുനിൽക്കുന്നവളാണ്. ഇന്നെന്തുപറ്റി ഈ മൗനം? അലി (റ) വിന്റെ ചുണ്ടിൽ ഒരു ചെറുപുഞ്ചിരി വിരിഞ്ഞു. ആ സ്നേഹച്ചൂടിൽ ഒന്നുറങ്ങാൻ കരുതി അയാൾ ചോദിച്ചു:</p>
+"ഫാത്തിമാ... എന്നെ കണ്ടിട്ടും കാണാതെ നിൽക്കുന്നത് എന്തെ..? ആദ്യമായിട്ടാണല്ലോ ഇങ്ങനെ ഒരു അവഗണന...?"</P>
+
+ചോദ്യം കേട്ട് പണിയെടുക്കകയായിരുന്ന കൈകൾ പതുക്കെ നിശ്ചലമായി. ഫാത്തിമ ബീവി (റ) തല ഉയർത്തി അലിയുടെ മുഖത്തേക്ക് നോക്കി. അവളുടെ കണ്ണുകൾ ചുവന്നു തുടുത്തിരുന്നു. ചുണ്ടിലെ മന്ദഹാസം ഒരു നെടുവീർപ്പിൽ മാഞ്ഞുപോയി.</p>
+
+"ഞാൻ ഒരു വിരുന്നു പോകാൻ ഉദ്ദേശിക്കുന്നുണ്ട്, അലിയേ..." ശബ്ദത്തിൽ നേരിയൊരു വിറയൽ പടർന്നിരുന്നു.</p>
+"വിരുന്നോ? കൊള്ളാമല്ലോ, എപ്പോഴാണ് യാത്ര? ഞങ്ങളും വരേണ്ടേ ഒപ്പം?" അലി (റ) കൗതുകത്തോടെ ചോദിച്ചു.</p>
+"ഇല്ല, മക്കളെയും നിങ്ങളെയും കൂട്ടാൻ തൽക്കാലം പറ്റില്ല..."</p>
+"പോകുന്നതൊക്കെ കൊള്ളാം, മക്കളെയോ എന്നെയോ കൂട്ടാതെ നീ എങ്ങോട്ടാണ് ഫാത്തിമാ...? എപ്പോഴാണ് ആ മടക്കം?"</P>
+
+അത്രയും നേരം ഉള്ളിൽ അടക്കിപ്പിടിച്ച സങ്കടം ആ ചോദ്യത്തോടെ അണപൊട്ടി ഒഴുകി. ഫാത്തിമ ബീവി (റ) നിറകണ്ണുകളോടെ അലിയുടെ കൈകളിൽ തന്റെ കൈകൾ ചേർത്തുപിടിച്ചു. സ്വരത്തിലെ ഗദ്ഗദം കടിച്ചമർത്തിക്കൊണ്ട് മഹതി പറഞ്ഞു:</p>
+"ഖിയാമത് നാൾ വരെ ഞാൻ മടങ്ങി വരില്ല, അലിയേ..."</p>
+
+ആ വാക്കുകൾ ആ ചെറിയ വീടിന്റെ ചുമരുകളിൽ തട്ടി പ്രതിധ്വനിച്ചു.</p> ഇടിവെട്ടേറ്റതുപോലെ അലി (റ) അവിടെ തറഞ്ഞുനിന്നു.</p> കാലുകൾക്ക് താഴെ ഭൂമി പിളരുന്നതുപോലെ തോന്നി.</p>
+"എന്താ ഫാത്തിമ നീ ഈ പറയുന്നത്..? നിന്നോടാരാ ഇങ്ങനെ ഒക്കെ പറഞ്ഞത്..?</p> ആരെങ്കിലും വല്ലതും പറഞ്ഞതാണോ?"</p>
+
+തന്റെ കൈകൾ നെഞ്ചോട് ചേർത്ത് അലി വിറയാർന്ന ശബ്ദത്തിൽ ചോദിക്കുമ്പോൾ, ഫാത്തിമ ബീവി അലിയുടെ മാറിൽ തലചായ്ച്ച് പൊട്ടിക്കരഞ്ഞുപോയി.</p>
+"ഞാൻ... ഞാൻ എന്റെ പൊന്നുപ്പയെ സ്വപ്നം കണ്ടു, അലിയേ...</p> 'ഫാത്തിമാ, നിന്നെ  കണ്ടിട്ട് ഒരുപാട് കാലമായല്ലോ, കാണാൻ ഒടുക്കത്തെ ആഗ്രഹമുണ്ട്' എന്ന് ഉപ്പ് ചോദിച്ചു.</p> ഉപ്പയുടെ ആ വിളിക്ക് തിരിച്ചുപോകാതിരിക്കാൻ എനിക്ക് കഴിയുമോ...?</p>
+
+തന്റെ സർവ്വസ്വമായ, പ്രാണനേക്കാൾ ഉപരി സ്നേഹിച്ച പ്രിയതമ തന്നെ വിട്ടുപോവുകയാണ്....!</p> എന്ത് പറയണം, എങ്ങോട്ട് തിരിയണം എന്നറിയാതെ അലി (റ) തളർന്നുപോയി.</p> നെഞ്ചിനുള്ളിൽ ഒരു അഗ്നിപർവ്വതം പൊട്ടിത്തെറിക്കുന്നതുപോലെ അയാൾക്ക് തോന്നി.</p>
+"ഫാത്തിമാ... നീ ഇല്ലാതായാൽ പിന്നെ ഞാനീ ലോകത്ത് എങ്ങനെ ജീവിക്കും.....?</p> കൊടും ദാരിദ്ര്യത്തിലും ഒരു പരാതിയും പറയാതെ കൂടെ നിന്നവളല്ലേ നീ... വിശപ്പിന്റെ കാഠിന്യത്തിൽ വയറ്റിൽ കല്ലുകെട്ടി കിടന്നപ്പോഴും എന്റെ വിഷമങ്ങൾ മുഖം നോക്കി മനസ്സിലാക്കിയവളല്ലേ... നബി തങ്ങളുടെ കരളിന്റെ കഷ്ണമായ എന്റെ പെണ്ണേ, എന്നെ ഒറ്റക്കാക്കി നീ എങ്ങനെ പോകും...  ?"</p>
+
+അലി (റ) വിതുമ്പിക്കരഞ്ഞു. ചുറ്റുമുള്ളതൊന്നും കാണാനാവാതെ, പ്രാണന്റെ പകുതി പറിച്ചെടുക്കുന്ന വേദനയിൽ അയാൾ ആ തറയിലിരുന്നുപോയി.
+
+പെട്ടെന്ന് തനിക്കരികിൽ കളിച്ചു കൊണ്ടിരുന്ന മക്കളെ ഫാത്തിമ ബീവി (റ) വാരിയെടുത്ത് മടിയിലിരുത്തി. ആ കുഞ്ഞു മുഖങ്ങളിലെ നിഷ്കളങ്കമായ ചിരി കണ്ട് ആ ഉമ്മയുടെ നെഞ്ചുതകർന്നു. 'ഞാൻ യാത്രയായിക്കഴിഞ്ഞാൽ എന്റെ മക്കൾക്ക് തണലായി ആരുണ്ട്....? ആര് തലോടും ഇവരുടെ തലമുടി...? ആര് വായിച്ചു കൊടുക്കും ഉപ്പയുടെ ഓർമ്മകൾ...?' ആ ചിന്തയിൽ ഹൃദയം പിളർന്ന് മഹതി ആ കുഞ്ഞുങ്ങളെ മാറിമാറി പുണർന്നു, തുരുതുരാ ചുംബിച്ചു. മുറിക്കുള്ളിൽ ദുഃഖം ഇരുണ്ടുകൂടി.</p>ശേഷം മക്കളെ മദ്രസയിലേക്ക് പറഞ്ഞയച്ചു...</p>
+
+കണ്ണീരിൽ കുതിർന്ന ശബ്ദത്തിൽ അലി (റ) പറഞ്ഞു:</p>
+
+"ഫാത്തിമാ...</p> നീ പോകുകയാണല്ലേ....?</p> നാളെ നീ നിന്റെ ഉപ്പയെ ചെന്നുകാണുമ്പോൾ, എനിക്കും തങ്ങളുടെ അടുത്തേക്ക് എത്രയും പെട്ടെന്ന് വരാൻ അതിയായ ആഗ്രഹമുണ്ടെന്ന് പറയണം. എന്റെ ജീവിതത്തിൽ തങ്ങൾക്ക് ഇഷ്ടപ്പെടാത്ത എന്തെങ്കിലും വന്നുപോയിട്ടുണ്ടെങ്കിൽ ആ പൊന്നുപ്പയോട് പറഞ്ഞ് എനിക്ക് മാപ്പ് വാങ്ങിത്തരണേ... നിന്റെ മഹത്വം പൂർണ്ണമായി മനസ്സിലാക്കാൻ ഈ പാവത്തിന് കഴിഞ്ഞിട്ടുണ്ടാവില്ല. അതുകൊണ്ട് എന്റെ ചെറിയ പോരായ്മകളൊക്കെ പൊരുത്തപ്പെടാൻ പറയണം. നാളെ മഹ്ശറയുടെ നിഴലിൽ നമുക്ക് വീണ്ടും കണ്ടുമുട്ടാം..."</p>
+
+ഫാത്തിമ ബീവി (റ) തന്റെ കണ്ണീരൊപ്പി, അലിയുടെ വിറയാർന്ന കൈകൾ ഒന്നുകൂടി മുറുകെപ്പിടിച്ചു:
+"അലിയേ... എന്റെ മക്കളെ നിങ്ങൾ നോക്കണം. അവരെ ഒരിക്കലും വിഷമിപ്പിക്കരുത്, ഒരു നോവ് പോലും അവർക്ക് വരുത്തരുത്... പിന്നെ, ഒരു കാര്യം കൂടി..."</p>
+
+എന്നെ മറവു ചെയ്യുമ്പോൾ രാത്രിയിൽ വേണം മറവു ചെയ്യുവാൻ. കഫൻ പുടവയിൽ എന്നെ ചുറ്റി കഴിഞ്ഞു എന്നെ പള്ളിക്കാട്ടിലേക്ക് യാത്ര അയക്കുമ്പോൾ എന്റെ ശരീര പ്രകൃതി ആരും കാണാൻ പാടില്ല.</p>
+
+മഹതി തന്റെ അരികിലുണ്ടായിരുന്ന പരിചാരികയോട് ആരും മുറിയിലേക്ക് പ്രവേശിക്കരുതെന്ന് കർശനമായി ആവശ്യപ്പെട്ടു.</p> മുത്തുറസൂൽ (സ്വ) ഉപയോഗിച്ചിരുന്ന അതേ സുഗന്ധം തന്റെ ശരീരത്തിൽ പുരട്ടി, ഒരു വെള്ളത്തുണികൊണ്ട് മുഖം മറച്ച് അവർ കിടക്കയിലേക്ക് ചാഞ്ഞു.</p>
+
+"എന്റെ പാത്രത്തിന് താഴെ ഒരു തോൽക്കഷണമുണ്ട്, അലിയേ... ഞാൻ മരിച്ചതിനു ശേഷം എന്നെ മറമാടുമ്പോൾ അതും കൂടി എന്റെ കബറിലേക്ക് ചേർത്ത് വെക്കണം. അതിലേക്ക് നിങ്ങൾ നോക്കാൻ ശ്രമിക്കരുത്. അതൊരു പരമരഹസ്യമാണ്..."</p>
+
+"എന്താണത്, ഫാത്തിമാ?" അലി (റ) ആകാംക്ഷയോടെ ചോദിച്ചു.</p>
+
+ഫാത്തിമ ഉപ്പയുമായുള്ള സംഭാഷണം  വ്യക്തമാക്കി അലിയാർ തങ്ങൾക്ക് പറഞ്ഞു കൊടുത്തു...</p>
+"പ്രിയനേ...നമ്മുടെ വിവാഹസമയം എൻ്റെ ഉപ്പ എന്നോട് ചോദിച്ചു...</p>
+
+400 ദിർഹം മഹറിന് നിന്നെ അലിക്ക് നിക്കാഹ് ചെയ്‌ത്‌ കൊടുക്കാൻ ഞാൻ ആഗ്രഹിക്കുന്നു.. നിനക്ക് തൃപ്‌തിയാണോ ഫാത്തിമാ..??"</p>
+
+"എനിക്ക് അലിയാര് തങ്ങളെ തൃപ്‌തിയാണ് ഉപ്പാ...
+
+പക്ഷെ ഞാൻ ദിർഹമിൽ തൃപ്‌തിപ്പെടുന്നില്ല." എന്ന് പറഞ്ഞിരുന്നു</p>
+
+ഉടനെ ജിബ്‌രീൽ (അ) വന്നിട്ട് പറഞ്ഞു..</p>
+
+ "സ്വർഗ്ഗവും അതിലുള്ള മുഴുവനും ഫാത്തിമ ബീവിക്ക് അല്ലാഹു മഹറാക്കിയിരിക്കുന്നു...</p>
+
+എനിക്ക് അതും തൃപ്‌തി ആയില്ല ഉപ്പാ...</p>
+
+"മഹതി പ്രതികരിച്ചു...</p>
+
+"പിന്നെ എന്താണ് നീ ആഗ്രഹിക്കുന്നത്..?"</p>
+
+നബി (സ്വ) സൗമ്യതയോടെ ചോദിച്ചു...</p>
+
+"അങ്ങയുടെ ഉമ്മത്തിൻ്റെ ശഫാഹത് എനിക്ക് ഉറപ്പു തരണം ഉപ്പാ...</p>
+
+എൻ്റെ ഉപ്പ അതാണല്ലോ ഏറ്റവും ആഗ്രഹിച്ചിട്ടുള്ളതും...</p>
+
+"ഉടനെ ജിബ്രീൽ (അ) ഒരു തോൽകഷ്‌ണവുമായി വന്നു...</p>
+
+അതിൽ ഉമ്മത്തിന് ശഫാഹാതുണ്ടെന്നും എഴുതിയിട്ടുണ്ട്..</p>
+
+അതാണ് ഞാൻ കാത്തുസൂക്ഷിക്കുന്നത്. നാളെ എന്റെ റബ്ബിന്റെ മുന്നിൽ ഈ സാക്ഷ്യപത്രവുമായി ഞാൻ നിൽക്കും, അലിയേ..."</p>
+
+ആ അവസാന വാക്കുകളോടെ ആ പ്രകാശമുഖം ശാന്തമായി കണ്ണടച്ചു.</p> അല്ലാഹുവിന്റെ  മലക്കുകൾ ആ പരിശുദ്ധ റൂഹ് പിടിക്കാൻ ആകാശത്തുനിന്ന് ഇറങ്ങിവന്നു.</p> മദീനയുടെ ആകാശം ഇരുണ്ടു, കാറ്റ് ഒരു തേങ്ങലോടെ നിശ്ചലമായി, ഭൂമി വിതുമ്പി.</p>
+
+കുറച്ചു കഴിഞ്ഞു പള്ളിയിൽ നിന്നും മദ്രസയിൽ നിന്നും ഓടിയെത്തിയ ഹസനും ഹുസൈനും (റ) "ഉമ്മാ, ളുഹാ നിസ്കാരത്തിന് സമയമായി, എഴുന്നേൽക്കൂ" എന്ന് വിളിച്ചുകൊണ്ട് അമ്മയുടെ അരികിലേക്ക് ഓടിയെത്തി. അനക്കമില്ലാത്ത ആ ശരീരത്തിലെ മുഖപടം അവർ മാറ്റി. അപ്പോഴേക്കും ആ ചെറിയ മുറി മുഴുവൻ അദൃശ്യമായ ഒരു ദിവ്യ പ്രകാശത്താൽ നിറഞ്ഞിരുന്നു! ഉമ്മയെന്ന വലിയ തണൽ തങ്ങളെ വിട്ടുപിരിഞ്ഞു എന്ന് ആ കുരുന്നുകൾ തിരിച്ചറിഞ്ഞ നിമിഷം, ആ ആകാശത്തിനു കീഴെ ആരും കേട്ടുപോകും വിധം അവർ വാവിട്ട് കരഞ്ഞുപോയി.</p>
+
+വിവരമറിഞ്ഞ് പള്ളിയിൽ നിന്നെത്തിയ അലി (റ) പ്രിയതമയുടെ ചേതനയറ്റ ശരീരത്തിന് അരികിൽ തളർന്നു വീണു. നബി തങ്ങൾ ജീവിച്ചിരുന്നപ്പോൾ പറഞ്ഞ ആ വാക്കുകൾ കാതിൽ മുഴങ്ങി: "അലീ... ഫാത്തിമ സ്വർഗ്ഗത്തിലും നിന്റെ ഭാര്യയായിരിക്കും..."</p>
+
+സ്വന്തം കൈകൾകൊണ്ട് ആ പ്രിയതമയുടെ മയ്യിത്ത് പരിപാലനം ചെയ്ത്, കണ്ണിനീരൊഴുക്കി അലി അവളെ ആറടി മണ്ണിന്റെ ഇരുളിലേക്ക് യാത്രയാക്കി. കബറിനരികിൽ മുട്ടുകുത്തിയിരുന്ന് വിതുമ്പിക്കൊണ്ട് അലി (റ) ആ മണ്ണോട് പറഞ്ഞു:</p>
+"അല്ലയോ കബറെ... ഇന്നലെ വരെ എന്റെ ഫാത്തിമ എന്റെ നെഞ്ചോട് ചേർന്നുറങ്ങിയവളാണ്. ഇന്ന് നിന്റെ ഈ ഇരുണ്ട മണിയറയിൽ അവൾ തനിച്ചാണ്... അവളെ നീ പ്രയാസപ്പെടുത്തരുതേ... എനിക്കത് താങ്ങാനാവില്ല... ഫാത്തിമാ, നീ പോയതിനുശേഷം ഈ ദുനിയാവ് ഒട്ടും സുന്തരമല്ല ഫാത്തിമ ..."</p>
+
+മദീനയുടെ മണ്ണാകെ ആ വിയോഗത്തിൽ ഒരു നോവായി പടർന്നുപിടിച്ചു; ചരിത്രത്തിലെ ഏറ്റവും തീവ്രമായ ആ പ്രണയം കണ്ണീരിൽ കുതിർന്നു നിശബ്ദമായി.</p>
+
+            </div>
+
+            <!-- Bottom Action Bar: WhatsApp Share Button (Paper Aeroplane Logo) placed on the far right -->
+            <div class="article-bottom-actions">
+                <button onclick="shareOnWhatsApp()" class="whatsapp-share-icon-btn" title="വാട്സാപ്പിൽ ഷെയർ ചെയ്യുക">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 എഴുതാൻ ഒരു ഇടം. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript for Follow State & WhatsApp Share -->
+    <script>
+        let defaultFollowers = 2500;
+
+        window.onload = function() {
+            let savedFollowers = localStorage.getItem('totalFollowers');
+            let isFollowed = localStorage.getItem('isFollowed');
+
+            if (savedFollowers) {
+                document.getElementById('countNumber').innerText = savedFollowers;
+            } else {
+                document.getElementById('countNumber').innerText = defaultFollowers;
+            }
+
+            if (isFollowed === 'true') {
+                let btnElement = document.getElementById('followBtn');
+                btnElement.innerText = "ഫോളോ ചെയ്യുന്നുണ്ട്";
+                btnElement.classList.add('followed');
+            }
+        };
+
+        function toggleFollow() {
+            let isFollowed = localStorage.getItem('isFollowed');
+            const countElement = document.getElementById('countNumber');
+            const btnElement = document.getElementById('followBtn');
+
+            if (isFollowed !== 'true') {
+                let currentCount = localStorage.getItem('totalFollowers');
+                let newCount = currentCount ? parseInt(currentCount) + 1 : defaultFollowers + 1;
+
+                localStorage.setItem('totalFollowers', newCount);
+                localStorage.setItem('isFollowed', 'true');
+
+                countElement.innerText = newCount;
+                btnElement.innerText = "ഫോളോ ചെയ്യുന്നുണ്ട്";
+                btnElement.classList.add('followed');
+            }
+        }
+
+        /* WhatsApp Share Function */
+        function shareOnWhatsApp() {
+            const articleTitle = document.querySelector('.article-title').innerText;
+            const articleUrl = window.location.href;
+            const shareText = `വായിക്കൂ: ${articleTitle}\n${articleUrl}`;
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>എഴുതാൻ ഒരു ഇടം 🥀 / ezhuthan oru idam 🥀 </title>
+    <meta name="google-site-verification" content="RyXJJ95SNsFnOnis8NTOct7It73Cd4haXef9AtBwiWY" />
+    <!-- Google Malayalam Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --primary-color: #0f172a;
+            --accent-color: #dc2626;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Anek Malayalam', sans-serif;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Main Container */
+        .wrapper {
+            width: 100%;
+            max-width: 1350px;
+            margin: 20px auto;
+            background: var(--card-bg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        /* Top Navigation Header */
+        header {
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Hamburger Menu Button Style */
+        .menu-toggle {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .menu-toggle:hover {
+            background: #e2e8f0;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .site-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+        }
+
+        .logo-area h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Left Side Sliding Drawer Window */
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 300px;
+            height: 100%;
+            background: #ffffff;
+            box-shadow: 5px 0 25px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transition: left 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .side-drawer.open {
+            left: 0;
+        }
+
+        .drawer-header {
+            padding: 20px;
+            background: var(--primary-color);
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .drawer-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .drawer-links {
+            padding: 15px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .drawer-item {
+            display: block;
+            padding: 12px 15px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.2s;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+
+        .drawer-item:hover {
+            background: #f1f5f9;
+            color: var(--accent-color);
+            padding-left: 20px;
+        }
+
+        /* Dark Overlay when menu is open */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 999;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Follow Section */
+        .follow-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            padding: 6px 14px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .follower-count-text {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .follow-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            font-weight: 600;
+            font-size: 13px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .follow-btn:hover {
+            background: #b91c1c;
+        }
+
+        .follow-btn.followed {
+            background: #059669;
+        }
+
+        /* Hero Welcome Section */
+        .hero-section {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .hero-section h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: #f8fafc;
+        }
+
+        .hero-section p {
+            font-size: 14px;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        /* Notice Strip */
+        .notice-strip {
+            background: #fef2f2;
+            border-left: 4px solid var(--accent-color);
+            padding: 10px 20px;
+            margin: 20px 30px 0 30px;
+            border-radius: 4px;
+            font-size: 13.5px;
+            color: #991b1b;
+        }
+
+        .notice-strip a {
+            color: var(--accent-color);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .notice-strip a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 30px;
+        }
+
+        .section-heading {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 6px;
+        }
+
+        /* Articles Grid Layout - 4 Columns per Row on Desktop */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+            border-color: #cbd5e1;
+        }
+
+        /* Image Container - Removed padding and set object-fit to cover so it fills the box completely */
+        .card-img-container {
+            width: 100%;
+            height: 160px;
+            background: #0f172a;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-img-container img {
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-body h3 {
+            font-size: 14.5px;
+            margin-bottom: 6px;
+        }
+
+        .card-body h3 a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .card-body h3 a:hover {
+            color: var(--accent-color);
+        }
+
+        .card-body p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            flex-grow: 1;
+        }
+
+        .read-btn {
+            display: inline-block;
+            text-align: center;
+            background: #f1f5f9;
+            color: var(--primary-color);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .read-btn:hover {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+
+        /* Contact Section */
+        .contact-banner {
+            margin: 0 30px 30px 30px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .contact-flex {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .profile-photo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            flex-shrink: 0;
+        }
+
+        /* Footer Style */
+        footer {
+            background: var(--primary-color);
+            color: #94a3b8;
+            text-align: center;
+            padding: 25px;
+            font-size: 13.5px;
+        }
+
+        .copyright-owner {
+            margin-top: 5px;
+            color: #fca5a5;
+            font-size: 12.5px;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .articles-grid {
+                grid-template-columns: repeat(2, 1fr); /* ടാബ്‌ലെറ്റിൽ 2 എണ്ണം വീതം */
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 15px;
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .header-left {
+                width: 100%;
+                justify-content: center;
+                position: relative;
+            }
+
+            .menu-toggle {
+                position: absolute;
+                left: 0;
+            }
+
+            .logo-area {
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .logo-area h1 {
+                font-size: 19px;
+            }
+
+            .site-logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .follow-area {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr; /* മൊബൈലിൽ ഒന്നിന് താഴെ ഒന്നായി (1 നിര) */
+                gap: 15px;
+            }
+
+            .card-img-container {
+                height: 180px;
+            }
+
+            .main-content, .notice-strip, .contact-banner {
+                margin-left: 10px;
+                margin-right: 10px;
+                padding: 15px 12px;
+            }
+
+            .contact-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dark Overlay Backdrop -->
+    <div class="overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+    <!-- Left Side Sliding Drawer -->
+    <div class="side-drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <h3>📑 ആർട്ടിക്കിളുകൾ</h3>
+            <button class="close-btn" onclick="toggleMenu()">&times;</button>
+        </div>
+        <div class="drawer-links">
+            <a href="Adam-Nabi.html" class="drawer-item">ആദം നബി (അ)</a>
+            <a href="Yousaf-Nabi.html" class="drawer-item">യൂസഫ് നബി (അ)</a>
+            <a href="Umar-Bin-Khathab.html" class="drawer-item">ഉമർ ബിൻ ഖത്താബ് (റ)</a>
+            <a href="Khadeeja Beevi.html" class="drawer-item">ഖദീജ ബീവി</a>
+            <a href="Hajara Beevi.html" class="drawer-item">ഹാജറ ബീവി</a>
+            <a href="Jin.html" class="drawer-item">ജിന്നുകൾ</a>
+            <a href="Kismath.html" class="drawer-item">കിസ്മത്ത്</a>
+            <a href="Havva-Beevi.html" class="drawer-item">ഹവ്വ ബീവി (റ)</a>
+            <a href="Fathima-Beevi-Wafath.html" class="drawer-item">ഫാത്തിമ ബീവി വാഫാത്ത്</a>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <!-- Header -->
+        <header>
+            <div class="header-left">
+                <!-- Hamburger Menu Toggle Button (Left Side) -->
+                <div class="menu-toggle" onclick="toggleMenu()" title="Open Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="logo-area">
+                    <img src="logo.jpeg" alt="Logo" class="site-logo">
+                    <h1>എഴുതാൻ ഒരു ഇടം</h1>
+                </div>
+            </div>
+            
+            <div class="follow-area">
+                <div class="follower-count-text">
+                    <span id="countNumber">240</span> പേർ ഫോളോ ചെയ്യുന്നുണ്ട്
+                </div>
+                <button class="follow-btn" id="followBtn" onclick="toggleFollow()">ഫോളോ ചെയ്യൂ</button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h2></h2>
+            <p>പ്രിയ കൂട്ടുകാരെ, പ്രവാചകന്മാരുടെയും ഇസ്ലാമിക ചരിത്രപുരുഷന്മാരുടെയും സത്യാന്വേഷണ വഴികളിലൂടെയുള്ള ഒരു ദീപപ്രകാശമാണ് ഈ ഡിജിറ്റൽ ഇടം.</p>
+        </div>
+
+        <!-- Notice Strip -->
+        <div class="notice-strip">
+            <strong>ശ്രദ്ധിക്കുക:</strong> ആർട്ടിക്കിളുകൾ വായിക്കാനായി <a href="#">CLICK TO READ</a> ബട്ടൺ ക്ലിക്ക് ചെയ്യുക.
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <h2 class="section-heading">ലേഖനങ്ങളും കഥകളും</h2>
+
+            <div class="articles-grid">
+                
+                <!-- Card 1 -->
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="Adham Nabi.png" alt="Adam Nabi">
+                    </div>
+                    <div class="card-body">
+                        <h3><a href="Adam-Nabi.html">ആദം നബി (അ)</a></h3>
+                        <p>മനുഷ്യനെ ഭൂമിയിലേക്ക് അയക്കുന്നതിന് കോടിക്കണക്കിന് വർഷങ്ങൾക്ക് മുൻപ് തന്നെ അല്ലാഹു പണിതുയർത്തിയത്...</p>
+                        <a href="Adam-Nabi.html" class="read-btn">CLICK TO READ</a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="Yousaf-nabi.jpg" alt="Yousaf Nabi">
+                    </div>
+                    <div class="card-body">
+                        <h3><a href="Yousaf-Nabi.html">യൂസഫ് നബി (അ)</a></h3>
+                        <p>STORY NOT UPLOADED</p>
+                        <a href="Yousaf-Nabi.html" class="read-btn">CLICK TO READ</a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="Khadeeja Beevi.jpeg" alt="Khadeeja Beevi">
+                    </div>
+                    <div class="card-body">
+                        <h3><a href="Khadeeja Beevi.html">ഖദീജ ബീവി</a></h3>
+                        <p>STORY NOT UPLOADED</p>
+                        <a href="Khadeeja Beevi.html" class="read-btn">CLICK TO READ</a>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="Hajara Beevi.jpeg" alt="Hajara Beevi">
+                    </div>
+                    <div class="card-body">
+                        <h3><a href="Hajara Beevi.html">ഹാജറ ബീവി</a></h3>
+                        <p>ദാഹിച്ചുവലഞ്ഞ കുഞ്ഞിന്റെ ജീവന്‍ രക്ഷിക്കാന്‍ മരുഭൂമിയിലൂടെയുള്ള അടിയുറച്ച വിശ്വാസം...</p>
+                        <a href="Hajara Beevi.html" class="read-btn">CLICK TO READ</a>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="Jin.jpg" alt="Jin">
+                    </div>
+                    <div class="card-body">
+                        <h3><a href="Jin.html">ജിന്നുകൾ</a></h3>
+                        <p>ഖുർആന്റെ വെളിച്ചത്തിൽ ജിന്നുകളെക്കുറിച്ചുള്ള പഠനങ്ങളും വിശകലനങ്ങളും...</p>
+                        <a href="Jin.html" class="read-btn">CLICK TO READ</a>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="Kismath.jpeg" alt="Kismath">
+                    </div>
+                    <div class="card-body">
+                        <h3><a href="Kismath.html">കിസ്മത്ത്</a></h3>
+                        <p>Love Story ❤︎ പ്രണയത്തിന്റെയും ജീവിതത്തിന്റെയും കഥ...</p>
+                        <a href="Kismath.html" class="read-btn">CLICK TO READ</a>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="Havva-Beevi.jpg" alt="Havva Beevi">
+                    </div>
+                    <div class="card-body">
+                        <h3><a href="Havva-Beevi.html">ഹവ്വ ബീവി (റ)</a></h3>
+                        <p>ആദ്യ മനുഷ്യ മാതാവ് ഹവ്വ ബീവി (റ) യുടെ ചരിത്ര വഴികൾ...</p>
+                        <a href="Havva-Beevi.html" class="read-btn">CLICK TO READ</a>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="Fathima-Beevi-Wafath.jpg" alt="Fathima Beevi Wafath">
+                    </div>
+                    <div class="card-body">
+                        <h3><a href="Fathima-Beevi-Wafath.html">ഫാത്തിമ ബീവി (റ) യുടെ വാഫാത്ത്</a></h3>
+                        <p>സ്വർഗ്ഗത്തിന്റെ പൂന്തോപ്പിലേക്കുള്ള മഹാറാണിയുടെ ധന്യമായ യാത്ര...</p>
+                        <a href="Fathima-Beevi-Wafath.html" class="read-btn">CLICK TO READ</a>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="Umar-Bin-Khathab.jpg" alt="Fathima Beevi Wafath">
+                    </div>
+                    <div class="card-body">
+                        <h3><a href="#">ഉമർ ബിൻ ഖത്താബ് (റ)</a></h3>
+                        <p>ഇസ്ലാമിലെ രണ്ടാം ഖലീഫ ഉമർ ബിൻ ഖത്വാബ് (റ)</p>
+                        <a href="Umar-Bin-Khathab.html" class="read-btn">CLICK TO READ</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Contact Banner -->
+        <div class="contact-banner">
+            <h3 style="font-size: 16px; color: var(--primary-color);">CONTACT / രചനകൾ അയക്കാൻ</h3>
+            <div class="contact-flex">
+                <img src="Contact Image.png" alt="Profile Photo" class="profile-photo">
+                <div>
+                    <p style="font-size: 13.5px; margin-bottom: 4px; color: var(--text-muted);">അഭിപ്രായങ്ങളും നിർദേശങ്ങളും എന്തെങ്കിലും തെറ്റുകാലും ഉണ്ടെങ്കിൽ താഴെ കാണുന്ന നമ്പറിൽ WHATSAPP വഴി അറിയിക്കുക</p>
+                    <p style="font-size: 15px; color: var(--accent-color); font-weight: bold;">+91 80 863 863 36</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 എഴുതാൻ ഒരു ഇടം. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
+            <p class="copyright-owner">Copyright Claimed by <strong>THITTAYIL SHAHIN BASHEER</strong></p>
+        </footer>
+    </div>
+
+    <!-- JavaScript Functions -->
+    <script>
+        const codeVersion = "v18"; 
+        let defaultFollowers = 240;
+
+        window.onload = function() {
+            let savedVersion = localStorage.getItem('siteCodeVersion');
+            
+            if (savedVersion !== codeVersion) {
+                localStorage.clear();
+                localStorage.setItem('siteCodeVersion', codeVersion);
+            }
+
+            let savedFollowers = localStorage.getItem('totalFollowers');
+            let isFollowed = localStorage.getItem('isFollowed');
+
+            if (savedFollowers) {
+                document.getElementById('countNumber').innerText = savedFollowers;
+            } else {
+                document.getElementById('countNumber').innerText = defaultFollowers;
+            }
+
+            let btnElement = document.getElementById('followBtn');
+            if (isFollowed === 'true') {
+                btnElement.innerText = "ഫോളോ ചെയ്യുന്നുണ്ട്";
+                btnElement.classList.add('followed');
+            } else {
+                btnElement.innerText = "ഫോളോ ചെയ്യൂ";
+                btnElement.classList.remove('followed');
+            }
+        };
+
+        // Toggle Side Drawer Menu & Overlay
+        function toggleMenu() {
+            const drawer = document.getElementById('sideDrawer');
+            const overlay = document.getElementById('menuOverlay');
+            drawer.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+        function toggleFollow() {
+            let isFollowed = localStorage.getItem('isFollowed');
+            const countElement = document.getElementById('countNumber');
+            const btnElement = document.getElementById('followBtn');
+
+            let currentCode = parseInt(countElement.innerText);
+
+            if (isFollowed === 'true') {
+                let newCount = currentCode - 1;
+                localStorage.setItem('totalFollowers', newCount);
+                localStorage.setItem('isFollowed', 'false');
+
+                countElement.innerText = newCount;
+                btnElement.innerText = "ഫോളോ ചെയ്യൂ";
+                btnElement.classList.remove('followed');
+            } else {
+                let newCount = currentCode + 1;
+                localStorage.setItem('totalFollowers', newCount);
+                localStorage.setItem('isFollowed', 'true');
+
+                countElement.innerText = newCount;
+                btnElement.innerText = "ഫോളോ ചെയ്യുന്നുണ്ട്";
+                btnElement.classList.add('followed');
+            }
+        }
+    </script>
+</body>
+</html>
